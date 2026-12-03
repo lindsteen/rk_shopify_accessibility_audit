@@ -568,6 +568,17 @@ fieldset.rk-fieldset legend { font-size: var(--rk-label); font-weight: 700; marg
   .tal--tre { grid-template-columns: 1fr; }
 }
 
+/* Udskrift og PDF: rækker deles ikke over to sider, og baggrunde og farver kommer med. */
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tabelramme { overflow: visible; box-shadow: none; border: 1px solid var(--rk-border); }
+  .fundtabel tr { break-inside: avoid; }
+  .fundtabel thead { display: table-header-group; }
+  html, body, .rk-anden, .rk-anden-main { background: var(--rk-grey-0) !important; min-height: 0 !important; }
+  .rk-anden-main { padding-top: var(--rk-s-5); padding-bottom: 0; }
+  .rap { padding-bottom: 0; }
+}
+
 </style>
 </head>
 <body class="rk-anden">
@@ -669,14 +680,6 @@ fieldset.rk-fieldset legend { font-size: var(--rk-label); font-weight: 700; marg
     </div>
   </section>
 
-  <div class="boks godt">
-    <h3>Om tallene</h3>
-    <ul>
-      <li>Rapporten af 18. november havde 23 fund i visningen "Alle". De fund, der ikke står her, er rettet eller er udeladt fra denne oversigt.</li>
-      <li>Fund 1, 7, 15 og 18 er uændrede i de shops, hvor de findes. De øvrige er rettet delvist.</li>
-      <li>Axe-fund er fundet ved automatisk scanning. LLM-fund er fundet i AI gennemgangen og bør efterprøves, fx med skærmlæser.</li>
-    </ul>
-  </div>
 </div>
 
 </main>
